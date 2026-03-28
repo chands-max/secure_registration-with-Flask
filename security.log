@@ -1,0 +1,341 @@
+2026-03-24 09:06:42,775 INFO [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2026-03-24 09:06:42,775 INFO [33mPress CTRL+C to quit[0m
+2026-03-24 09:06:42,776 INFO  * Restarting with stat
+2026-03-24 09:06:43,061 WARNING  * Debugger is active!
+2026-03-24 09:06:43,067 INFO  * Debugger PIN: 731-647-351
+2026-03-24 09:07:41,077 INFO [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2026-03-24 09:07:41,077 INFO [33mPress CTRL+C to quit[0m
+2026-03-24 09:07:41,078 INFO  * Restarting with stat
+2026-03-24 09:07:41,313 WARNING  * Debugger is active!
+2026-03-24 09:07:41,316 INFO  * Debugger PIN: 731-647-351
+2026-03-24 09:11:12,264 INFO [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2026-03-24 09:11:12,264 INFO [33mPress CTRL+C to quit[0m
+2026-03-24 09:11:12,265 INFO  * Restarting with stat
+2026-03-24 09:11:12,551 WARNING  * Debugger is active!
+2026-03-24 09:11:12,553 INFO  * Debugger PIN: 731-647-351
+2026-03-24 09:14:39,360 INFO [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2026-03-24 09:14:39,360 INFO [33mPress CTRL+C to quit[0m
+2026-03-24 09:14:39,361 INFO  * Restarting with stat
+2026-03-24 09:14:39,641 WARNING  * Debugger is active!
+2026-03-24 09:14:39,643 INFO  * Debugger PIN: 731-647-351
+2026-03-24 09:19:49,224 INFO  * Detected change in '/home/ubuntu/Documents/ACS Assignment/secure_registration/app.py', reloading
+2026-03-24 09:19:49,304 INFO  * Restarting with stat
+2026-03-24 09:19:49,571 WARNING  * Debugger is active!
+2026-03-24 09:19:49,574 INFO  * Debugger PIN: 731-647-351
+2026-03-24 09:19:55,009 INFO [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2026-03-24 09:19:55,009 INFO [33mPress CTRL+C to quit[0m
+2026-03-24 09:19:55,010 INFO  * Restarting with stat
+2026-03-24 09:19:55,247 WARNING  * Debugger is active!
+2026-03-24 09:19:55,249 INFO  * Debugger PIN: 731-647-351
+2026-03-24 09:20:57,153 INFO [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2026-03-24 09:20:57,153 INFO [33mPress CTRL+C to quit[0m
+2026-03-24 09:20:57,154 INFO  * Restarting with stat
+2026-03-24 09:20:57,390 WARNING  * Debugger is active!
+2026-03-24 09:20:57,393 INFO  * Debugger PIN: 731-647-351
+2026-03-24 09:22:14,107 INFO  * Detected change in '/home/ubuntu/Documents/ACS Assignment/secure_registration/app.py', reloading
+2026-03-24 09:22:14,176 INFO  * Restarting with stat
+2026-03-24 09:22:14,453 WARNING  * Debugger is active!
+2026-03-24 09:22:14,456 INFO  * Debugger PIN: 731-647-351
+2026-03-24 09:22:23,702 INFO [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2026-03-24 09:22:23,702 INFO [33mPress CTRL+C to quit[0m
+2026-03-24 09:22:23,704 INFO  * Restarting with stat
+2026-03-24 09:22:23,938 WARNING  * Debugger is active!
+2026-03-24 09:22:23,940 INFO  * Debugger PIN: 731-647-351
+2026-03-24 09:23:52,716 INFO  * Detected change in '/home/ubuntu/Documents/ACS Assignment/secure_registration/app.py', reloading
+2026-03-24 09:23:52,860 INFO  * Restarting with stat
+2026-03-24 09:23:53,138 WARNING  * Debugger is active!
+2026-03-24 09:23:53,140 INFO  * Debugger PIN: 731-647-351
+2026-03-24 09:24:19,234 INFO [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2026-03-24 09:24:19,235 INFO [33mPress CTRL+C to quit[0m
+2026-03-24 09:24:19,235 INFO  * Restarting with stat
+2026-03-24 09:24:19,484 WARNING  * Debugger is active!
+2026-03-24 09:24:19,486 INFO  * Debugger PIN: 731-647-351
+2026-03-24 09:24:53,944 INFO 127.0.0.1 - - [24/Mar/2026 09:24:53] "GET / HTTP/1.1" 200 -
+2026-03-24 09:25:11,987 INFO 127.0.0.1 - - [24/Mar/2026 09:25:11] "[32mPOST / HTTP/1.1[0m" 302 -
+2026-03-24 09:25:12,047 INFO 127.0.0.1 - - [24/Mar/2026 09:25:12] "GET / HTTP/1.1" 200 -
+2026-03-24 09:28:14,551 INFO  * Detected change in '/home/ubuntu/Documents/ACS Assignment/secure_registration/app.py', reloading
+2026-03-24 09:28:14,680 INFO  * Restarting with stat
+2026-03-24 09:28:14,942 WARNING -  * Debugger is active!
+2026-03-24 09:28:14,944 INFO -  * Debugger PIN: 731-647-351
+2026-03-24 09:28:42,150 INFO -  * Detected change in '/home/ubuntu/Documents/ACS Assignment/secure_registration/database.py', reloading
+2026-03-24 09:28:42,286 INFO  * Restarting with stat
+2026-03-24 09:28:42,551 WARNING -  * Debugger is active!
+2026-03-24 09:28:42,553 INFO -  * Debugger PIN: 731-647-351
+2026-03-24 09:29:20,939 INFO -  * Detected change in '/home/ubuntu/Documents/ACS Assignment/secure_registration/database.py', reloading
+2026-03-24 09:29:21,061 INFO  * Restarting with stat
+2026-03-24 09:29:21,352 WARNING -  * Debugger is active!
+2026-03-24 09:29:21,355 INFO -  * Debugger PIN: 731-647-351
+2026-03-24 09:29:39,521 INFO -  * Detected change in '/home/ubuntu/Documents/ACS Assignment/secure_registration/database.py', reloading
+2026-03-24 09:29:39,581 INFO  * Restarting with stat
+2026-03-24 09:29:39,830 WARNING -  * Debugger is active!
+2026-03-24 09:29:39,833 INFO -  * Debugger PIN: 731-647-351
+2026-03-24 09:30:22,177 INFO -  * Detected change in '/home/ubuntu/Documents/ACS Assignment/secure_registration/security.py', reloading
+2026-03-24 09:30:22,282 INFO  * Restarting with stat
+2026-03-24 09:30:22,621 WARNING -  * Debugger is active!
+2026-03-24 09:30:22,624 INFO -  * Debugger PIN: 731-647-351
+2026-03-24 09:31:24,118 INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2026-03-24 09:31:24,119 INFO - [33mPress CTRL+C to quit[0m
+2026-03-24 09:31:24,120 INFO -  * Restarting with stat
+2026-03-24 09:31:24,359 WARNING -  * Debugger is active!
+2026-03-24 09:31:24,361 INFO -  * Debugger PIN: 731-647-351
+2026-03-24 09:32:05,793 INFO -  * Detected change in '/home/ubuntu/Documents/ACS Assignment/secure_registration/app.py', reloading
+2026-03-24 09:32:05,921 INFO -  * Restarting with stat
+2026-03-24 09:32:06,168 WARNING -  * Debugger is active!
+2026-03-24 09:32:06,172 INFO -  * Debugger PIN: 731-647-351
+2026-03-24 09:32:11,267 INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5001
+2026-03-24 09:32:11,267 INFO - [33mPress CTRL+C to quit[0m
+2026-03-24 09:32:11,268 INFO -  * Restarting with stat
+2026-03-24 09:32:11,498 WARNING -  * Debugger is active!
+2026-03-24 09:32:11,500 INFO -  * Debugger PIN: 731-647-351
+2026-03-24 09:32:45,765 INFO -  * Detected change in '/home/ubuntu/Documents/ACS Assignment/secure_registration/app.py', reloading
+2026-03-24 09:32:45,849 INFO -  * Restarting with stat
+2026-03-24 09:32:46,091 WARNING -  * Debugger is active!
+2026-03-24 09:32:46,093 INFO -  * Debugger PIN: 731-647-351
+2026-03-24 09:32:52,018 INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2026-03-24 09:32:52,018 INFO - [33mPress CTRL+C to quit[0m
+2026-03-24 09:32:52,019 INFO -  * Restarting with stat
+2026-03-24 09:32:52,254 WARNING -  * Debugger is active!
+2026-03-24 09:32:52,256 INFO -  * Debugger PIN: 731-647-351
+2026-03-24 09:33:28,912 INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5001
+2026-03-24 09:33:28,913 INFO - [33mPress CTRL+C to quit[0m
+2026-03-24 09:33:28,914 INFO -  * Restarting with stat
+2026-03-24 09:33:29,148 WARNING -  * Debugger is active!
+2026-03-24 09:33:29,151 INFO -  * Debugger PIN: 731-647-351
+2026-03-24 09:35:10,483 INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5001
+2026-03-24 09:35:10,483 INFO - [33mPress CTRL+C to quit[0m
+2026-03-24 09:35:10,484 INFO -  * Restarting with stat
+2026-03-24 09:35:10,719 WARNING -  * Debugger is active!
+2026-03-24 09:35:10,722 INFO -  * Debugger PIN: 731-647-351
+2026-03-24 09:35:15,696 INFO - 127.0.0.1 - - [24/Mar/2026 09:35:15] "GET / HTTP/1.1" 200 -
+2026-03-24 09:35:15,840 INFO - 127.0.0.1 - - [24/Mar/2026 09:35:15] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2026-03-24 09:37:54,887 INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5001
+2026-03-24 09:37:54,887 INFO - [33mPress CTRL+C to quit[0m
+2026-03-24 09:37:54,888 INFO -  * Restarting with stat
+2026-03-24 09:37:55,183 WARNING -  * Debugger is active!
+2026-03-24 09:37:55,186 INFO -  * Debugger PIN: 731-647-351
+2026-03-24 09:39:28,317 INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5001
+2026-03-24 09:39:28,317 INFO - [33mPress CTRL+C to quit[0m
+2026-03-24 09:39:28,318 INFO -  * Restarting with stat
+2026-03-24 09:39:28,557 WARNING -  * Debugger is active!
+2026-03-24 09:39:28,560 INFO -  * Debugger PIN: 731-647-351
+2026-03-24 09:42:48,977 INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5001
+2026-03-24 09:42:48,977 INFO - [33mPress CTRL+C to quit[0m
+2026-03-24 09:42:48,978 INFO -  * Restarting with stat
+2026-03-24 09:42:49,223 WARNING -  * Debugger is active!
+2026-03-24 09:42:49,226 INFO -  * Debugger PIN: 731-647-351
+2026-03-24 09:44:15,080 INFO - 127.0.0.1 - - [24/Mar/2026 09:44:15] "GET / HTTP/1.1" 200 -
+2026-03-24 09:44:15,106 INFO - 127.0.0.1 - - [24/Mar/2026 09:44:15] "GET / HTTP/1.1" 200 -
+2026-03-24 09:46:31,311 INFO -  * Detected change in '/home/ubuntu/Documents/ACS Assignment/secure_registration/app.py', reloading
+2026-03-24 09:46:31,407 INFO -  * Restarting with stat
+2026-03-24 09:46:31,666 WARNING -  * Debugger is active!
+2026-03-24 09:46:31,668 INFO -  * Debugger PIN: 731-647-351
+2026-03-24 09:46:34,310 INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2026-03-24 09:46:34,310 INFO - [33mPress CTRL+C to quit[0m
+2026-03-24 09:46:34,311 INFO -  * Restarting with stat
+2026-03-24 09:46:34,542 WARNING -  * Debugger is active!
+2026-03-24 09:46:34,544 INFO -  * Debugger PIN: 731-647-351
+2026-03-24 09:47:46,156 INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2026-03-24 09:47:46,156 INFO - [33mPress CTRL+C to quit[0m
+2026-03-24 09:47:46,157 INFO -  * Restarting with stat
+2026-03-24 09:47:46,485 WARNING -  * Debugger is active!
+2026-03-24 09:47:46,487 INFO -  * Debugger PIN: 731-647-351
+2026-03-24 09:47:51,816 INFO - 127.0.0.1 - - [24/Mar/2026 09:47:51] "GET / HTTP/1.1" 200 -
+2026-03-24 09:48:22,117 ERROR - Database error in create_user: connection to server on socket "/var/run/postgresql/.s.PGSQL.5432" failed: FATAL:  role "ubuntu" does not exist
+
+2026-03-24 09:48:22,117 ERROR - Database error during registration: connection to server on socket "/var/run/postgresql/.s.PGSQL.5432" failed: FATAL:  role "ubuntu" does not exist
+
+2026-03-24 09:48:22,118 INFO - 127.0.0.1 - - [24/Mar/2026 09:48:22] "[32mPOST / HTTP/1.1[0m" 302 -
+2026-03-24 09:48:22,123 INFO - 127.0.0.1 - - [24/Mar/2026 09:48:22] "GET / HTTP/1.1" 200 -
+2026-03-24 09:48:59,900 ERROR - Database error in create_user: connection to server on socket "/var/run/postgresql/.s.PGSQL.5432" failed: FATAL:  role "ubuntu" does not exist
+
+2026-03-24 09:48:59,900 ERROR - Database error during registration: connection to server on socket "/var/run/postgresql/.s.PGSQL.5432" failed: FATAL:  role "ubuntu" does not exist
+
+2026-03-24 09:48:59,901 INFO - 127.0.0.1 - - [24/Mar/2026 09:48:59] "[32mPOST / HTTP/1.1[0m" 302 -
+2026-03-24 09:48:59,905 INFO - 127.0.0.1 - - [24/Mar/2026 09:48:59] "GET / HTTP/1.1" 200 -
+2026-03-24 09:50:03,850 INFO -  * Detected change in '/home/ubuntu/Documents/ACS Assignment/secure_registration/database.py', reloading
+2026-03-24 09:50:03,928 INFO -  * Restarting with stat
+2026-03-24 09:50:04,173 WARNING -  * Debugger is active!
+2026-03-24 09:50:04,175 INFO -  * Debugger PIN: 731-647-351
+2026-03-24 09:50:04,531 INFO -  * Detected change in '/home/ubuntu/Documents/ACS Assignment/secure_registration/database.py', reloading
+2026-03-24 09:50:04,598 INFO -  * Restarting with stat
+2026-03-24 09:50:04,860 WARNING -  * Debugger is active!
+2026-03-24 09:50:04,863 INFO -  * Debugger PIN: 731-647-351
+2026-03-24 09:50:26,304 INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2026-03-24 09:50:26,304 INFO - [33mPress CTRL+C to quit[0m
+2026-03-24 09:50:26,305 INFO -  * Restarting with stat
+2026-03-24 09:50:26,552 WARNING -  * Debugger is active!
+2026-03-24 09:50:26,554 INFO -  * Debugger PIN: 731-647-351
+2026-03-24 09:50:32,534 INFO - 127.0.0.1 - - [24/Mar/2026 09:50:32] "GET / HTTP/1.1" 200 -
+2026-03-24 09:50:52,791 ERROR - Database error in create_user: connection to server on socket "/var/run/postgresql/.s.PGSQL.5432" failed: FATAL:  role "ubuntu" does not exist
+
+2026-03-24 09:50:52,791 ERROR - Database error during registration: connection to server on socket "/var/run/postgresql/.s.PGSQL.5432" failed: FATAL:  role "ubuntu" does not exist
+
+2026-03-24 09:50:52,791 INFO - 127.0.0.1 - - [24/Mar/2026 09:50:52] "[32mPOST / HTTP/1.1[0m" 302 -
+2026-03-24 09:50:52,796 INFO - 127.0.0.1 - - [24/Mar/2026 09:50:52] "GET / HTTP/1.1" 200 -
+2026-03-24 09:52:08,983 INFO -  * Detected change in '/home/ubuntu/Documents/ACS Assignment/secure_registration/database.py', reloading
+2026-03-24 09:52:09,063 INFO -  * Restarting with stat
+2026-03-24 09:52:09,299 WARNING -  * Debugger is active!
+2026-03-24 09:52:09,301 INFO -  * Debugger PIN: 731-647-351
+2026-03-24 09:52:09,460 INFO -  * Detected change in '/home/ubuntu/Documents/ACS Assignment/secure_registration/database.py', reloading
+2026-03-24 09:52:09,519 INFO -  * Restarting with stat
+2026-03-24 09:52:09,752 WARNING -  * Debugger is active!
+2026-03-24 09:52:09,754 INFO -  * Debugger PIN: 731-647-351
+2026-03-24 09:52:41,698 INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2026-03-24 09:52:41,698 INFO - [33mPress CTRL+C to quit[0m
+2026-03-24 09:52:41,699 INFO -  * Restarting with stat
+2026-03-24 09:52:41,936 WARNING -  * Debugger is active!
+2026-03-24 09:52:41,939 INFO -  * Debugger PIN: 731-647-351
+2026-03-24 09:52:49,216 INFO - 127.0.0.1 - - [24/Mar/2026 09:52:49] "GET / HTTP/1.1" 200 -
+2026-03-24 09:52:49,300 INFO - 127.0.0.1 - - [24/Mar/2026 09:52:49] "GET / HTTP/1.1" 200 -
+2026-03-24 09:53:06,693 ERROR - Database error in create_user: connection to server at "localhost" (127.0.0.1), port 5432 failed: FATAL:  database "localpostgres" does not exist
+
+2026-03-24 09:53:06,693 ERROR - Database error during registration: connection to server at "localhost" (127.0.0.1), port 5432 failed: FATAL:  database "localpostgres" does not exist
+
+2026-03-24 09:53:06,694 INFO - 127.0.0.1 - - [24/Mar/2026 09:53:06] "[32mPOST / HTTP/1.1[0m" 302 -
+2026-03-24 09:53:06,699 INFO - 127.0.0.1 - - [24/Mar/2026 09:53:06] "GET / HTTP/1.1" 200 -
+2026-03-24 09:56:39,916 INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2026-03-24 09:56:39,917 INFO - [33mPress CTRL+C to quit[0m
+2026-03-24 09:56:39,917 INFO -  * Restarting with stat
+2026-03-24 09:56:40,150 WARNING -  * Debugger is active!
+2026-03-24 09:56:40,153 INFO -  * Debugger PIN: 731-647-351
+2026-03-24 09:57:13,092 INFO - 127.0.0.1 - - [24/Mar/2026 09:57:13] "GET / HTTP/1.1" 200 -
+2026-03-24 09:57:27,656 INFO - Successful registration: chandramani123
+2026-03-24 09:57:27,657 INFO - 127.0.0.1 - - [24/Mar/2026 09:57:27] "[32mPOST / HTTP/1.1[0m" 302 -
+2026-03-24 09:57:27,661 INFO - 127.0.0.1 - - [24/Mar/2026 09:57:27] "GET / HTTP/1.1" 200 -
+2026-03-24 10:44:47,739 INFO [werkzeug] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2026-03-24 10:44:47,739 INFO [werkzeug] [33mPress CTRL+C to quit[0m
+2026-03-24 10:45:05,015 INFO [werkzeug] 127.0.0.1 - - [24/Mar/2026 10:45:05] "GET / HTTP/1.1" 200 -
+2026-03-24 10:50:43,862 INFO [werkzeug] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2026-03-24 10:50:43,862 INFO [werkzeug] [33mPress CTRL+C to quit[0m
+2026-03-24 10:51:05,113 INFO [werkzeug] 127.0.0.1 - - [24/Mar/2026 10:51:05] "GET / HTTP/1.1" 200 -
+2026-03-24 10:51:05,337 INFO [werkzeug] 127.0.0.1 - - [24/Mar/2026 10:51:05] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2026-03-24 10:52:43,201 INFO [werkzeug] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2026-03-24 10:52:43,201 INFO [werkzeug] [33mPress CTRL+C to quit[0m
+2026-03-24 22:35:13,112 INFO [werkzeug] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2026-03-24 22:35:13,112 INFO [werkzeug] [33mPress CTRL+C to quit[0m
+2026-03-24 22:35:21,770 INFO [werkzeug] 127.0.0.1 - - [24/Mar/2026 22:35:21] "GET / HTTP/1.1" 200 -
+2026-03-24 22:35:23,224 INFO [werkzeug] 127.0.0.1 - - [24/Mar/2026 22:35:23] "GET / HTTP/1.1" 200 -
+2026-03-24 22:35:23,295 INFO [werkzeug] 127.0.0.1 - - [24/Mar/2026 22:35:23] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2026-03-26 21:35:40,798 INFO [werkzeug] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2026-03-26 21:35:40,798 INFO [werkzeug] [33mPress CTRL+C to quit[0m
+2026-03-28 11:18:22,294 INFO [werkzeug] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2026-03-28 11:18:22,295 INFO [werkzeug] [33mPress CTRL+C to quit[0m
+2026-03-28 11:26:14,887 INFO [werkzeug] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2026-03-28 11:26:14,887 INFO [werkzeug] [33mPress CTRL+C to quit[0m
+2026-03-28 11:26:30,906 ERROR [app] Exception on / [GET]
+Traceback (most recent call last):
+  File "/home/ubuntu/Documents/ACS Assignment/secure_registration/venv/lib/python3.12/site-packages/flask/app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/Documents/ACS Assignment/secure_registration/venv/lib/python3.12/site-packages/flask/app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/Documents/ACS Assignment/secure_registration/venv/lib/python3.12/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/Documents/ACS Assignment/secure_registration/venv/lib/python3.12/site-packages/flask/app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/Documents/ACS Assignment/secure_registration/venv/lib/python3.12/site-packages/flask_limiter/_limits.py", line 326, in __inner
+    return cast(R, flask.current_app.ensure_sync(obj)(*a, **k))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/Documents/ACS Assignment/secure_registration/app.py", line 100, in register
+    return render_template("register.html", q=q)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/Documents/ACS Assignment/secure_registration/venv/lib/python3.12/site-packages/flask/templating.py", line 150, in render_template
+    template = app.jinja_env.get_or_select_template(template_name_or_list)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/Documents/ACS Assignment/secure_registration/venv/lib/python3.12/site-packages/jinja2/environment.py", line 1087, in get_or_select_template
+    return self.get_template(template_name_or_list, parent, globals)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/Documents/ACS Assignment/secure_registration/venv/lib/python3.12/site-packages/jinja2/environment.py", line 1016, in get_template
+    return self._load_template(name, globals)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/Documents/ACS Assignment/secure_registration/venv/lib/python3.12/site-packages/jinja2/environment.py", line 975, in _load_template
+    template = self.loader.load(self, name, self.make_globals(globals))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/Documents/ACS Assignment/secure_registration/venv/lib/python3.12/site-packages/jinja2/loaders.py", line 126, in load
+    source, filename, uptodate = self.get_source(environment, name)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/Documents/ACS Assignment/secure_registration/venv/lib/python3.12/site-packages/flask/templating.py", line 66, in get_source
+    return self._get_source_fast(environment, template)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/Documents/ACS Assignment/secure_registration/venv/lib/python3.12/site-packages/flask/templating.py", line 100, in _get_source_fast
+    raise TemplateNotFound(template)
+jinja2.exceptions.TemplateNotFound: register.html
+2026-03-28 11:26:30,911 INFO [werkzeug] 127.0.0.1 - - [28/Mar/2026 11:26:30] "[35m[1mGET / HTTP/1.1[0m" 500 -
+2026-03-28 11:26:31,362 ERROR [app] Exception on / [GET]
+Traceback (most recent call last):
+  File "/home/ubuntu/Documents/ACS Assignment/secure_registration/venv/lib/python3.12/site-packages/flask/app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/Documents/ACS Assignment/secure_registration/venv/lib/python3.12/site-packages/flask/app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/Documents/ACS Assignment/secure_registration/venv/lib/python3.12/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/Documents/ACS Assignment/secure_registration/venv/lib/python3.12/site-packages/flask/app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/Documents/ACS Assignment/secure_registration/venv/lib/python3.12/site-packages/flask_limiter/_limits.py", line 326, in __inner
+    return cast(R, flask.current_app.ensure_sync(obj)(*a, **k))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/Documents/ACS Assignment/secure_registration/app.py", line 100, in register
+    return render_template("register.html", q=q)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/Documents/ACS Assignment/secure_registration/venv/lib/python3.12/site-packages/flask/templating.py", line 150, in render_template
+    template = app.jinja_env.get_or_select_template(template_name_or_list)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/Documents/ACS Assignment/secure_registration/venv/lib/python3.12/site-packages/jinja2/environment.py", line 1087, in get_or_select_template
+    return self.get_template(template_name_or_list, parent, globals)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/Documents/ACS Assignment/secure_registration/venv/lib/python3.12/site-packages/jinja2/environment.py", line 1016, in get_template
+    return self._load_template(name, globals)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/Documents/ACS Assignment/secure_registration/venv/lib/python3.12/site-packages/jinja2/environment.py", line 975, in _load_template
+    template = self.loader.load(self, name, self.make_globals(globals))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/Documents/ACS Assignment/secure_registration/venv/lib/python3.12/site-packages/jinja2/loaders.py", line 126, in load
+    source, filename, uptodate = self.get_source(environment, name)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/Documents/ACS Assignment/secure_registration/venv/lib/python3.12/site-packages/flask/templating.py", line 66, in get_source
+    return self._get_source_fast(environment, template)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/Documents/ACS Assignment/secure_registration/venv/lib/python3.12/site-packages/flask/templating.py", line 100, in _get_source_fast
+    raise TemplateNotFound(template)
+jinja2.exceptions.TemplateNotFound: register.html
+2026-03-28 11:26:31,372 INFO [werkzeug] 127.0.0.1 - - [28/Mar/2026 11:26:31] "[35m[1mGET / HTTP/1.1[0m" 500 -
+2026-03-28 11:26:31,914 INFO [werkzeug] 127.0.0.1 - - [28/Mar/2026 11:26:31] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2026-03-28 11:27:22,323 INFO [werkzeug] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2026-03-28 11:27:22,324 INFO [werkzeug] [33mPress CTRL+C to quit[0m
+2026-03-28 11:27:31,390 INFO [werkzeug] 127.0.0.1 - - [28/Mar/2026 11:27:31] "GET / HTTP/1.1" 200 -

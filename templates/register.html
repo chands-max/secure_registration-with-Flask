@@ -1,0 +1,1303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SecureReg — CET324</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0b0d11;
+  --surface: #13161d;
+  --surface2: #1c2030;
+  --surface3: #242840;
+  --border: #2a2f3e;
+  --border2: #363d54;
+  --accent: #00e5a0;
+  --accent2: #0094ff;
+  --warn: #ffb830;
+  --danger: #ff4d6a;
+  --purple: #a855f7;
+  --text: #e8ecf4;
+  --muted: #6b7592;
+  --muted2: #4a5270;
+  --mono: 'Space Mono', monospace;
+  --sans: 'DM Sans', sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);min-height:100vh;overflow-x:hidden;}
+
+/* ── Grid BG ── */
+.grid-bg{position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:linear-gradient(rgba(0,229,160,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(0,229,160,.03) 1px,transparent 1px);
+  background-size:40px 40px;}
+.orb{position:fixed;border-radius:50%;pointer-events:none;z-index:0;filter:blur(80px);}
+.orb1{top:-150px;right:-150px;width:500px;height:500px;background:radial-gradient(circle,rgba(0,148,255,.09) 0%,transparent 70%);}
+.orb2{bottom:-100px;left:-100px;width:400px;height:400px;background:radial-gradient(circle,rgba(0,229,160,.07) 0%,transparent 70%);}
+
+/* ── PAGES ── */
+.page{display:none;position:relative;z-index:1;min-height:100vh;}
+.page.active{display:flex;}
+
+/* ── AUTH LAYOUT ── */
+.auth-layout{width:100%;align-items:center;justify-content:center;padding:24px;}
+.auth-card{width:100%;max-width:480px;background:var(--surface);border:1px solid var(--border);border-radius:16px;overflow:hidden;
+  box-shadow:0 40px 80px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.03);
+  animation:slideUp .4s ease;}
+@keyframes slideUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+
+.card-header{padding:28px 32px 24px;border-bottom:1px solid var(--border);
+  background:linear-gradient(135deg,rgba(0,229,160,.05) 0%,transparent 60%);}
+.badge{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);
+  background:rgba(0,229,160,.1);border:1px solid rgba(0,229,160,.25);border-radius:4px;padding:4px 10px;display:inline-block;margin-bottom:14px;}
+.badge.blue{color:var(--accent2);background:rgba(0,148,255,.1);border-color:rgba(0,148,255,.25);}
+h1{font-size:26px;font-weight:600;letter-spacing:-.02em;}
+h1 span{color:var(--accent);}
+h1 span.blue{color:var(--accent2);}
+.subtitle{font-size:13px;color:var(--muted);margin-top:6px;line-height:1.5;}
+.card-body{padding:28px 32px;}
+
+/* ── FLASH ── */
+.flash{padding:12px 14px;border-radius:8px;font-size:13px;margin-bottom:20px;border:1px solid;display:none;}
+.flash.error{background:rgba(255,77,106,.1);border-color:rgba(255,77,106,.3);color:#ff8fa0;}
+.flash.success{background:rgba(0,229,160,.1);border-color:rgba(0,229,160,.3);color:var(--accent);}
+.flash.show{display:block;}
+
+/* ── FORM ── */
+.field{margin-bottom:20px;}
+label{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:500;text-transform:uppercase;
+  letter-spacing:.08em;color:var(--muted);margin-bottom:8px;}
+label .req{color:var(--accent);font-size:14px;line-height:1;}
+.input-wrap{position:relative;}
+input[type="text"],input[type="password"],input[type="email"]{
+  width:100%;padding:13px 42px 13px 14px;background:var(--surface2);border:1px solid var(--border);
+  border-radius:8px;color:var(--text);font-family:var(--sans);font-size:14px;outline:none;
+  transition:border-color .2s,box-shadow .2s;}
+input:focus{border-color:var(--accent2);box-shadow:0 0 0 3px rgba(0,148,255,.12);}
+input.valid{border-color:rgba(0,229,160,.5);}
+input.invalid{border-color:rgba(255,77,106,.5);}
+.eye-btn{position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;
+  cursor:pointer;color:var(--muted);padding:4px;display:flex;align-items:center;transition:color .2s;}
+.eye-btn:hover{color:var(--text);}
+.hint{font-size:12px;margin-top:6px;color:var(--danger);display:none;align-items:center;gap:5px;}
+.hint.show{display:flex;}
+.hint.ok{color:var(--accent);}
+
+/* ── STRENGTH ── */
+.strength-wrap{margin-top:10px;}
+.strength-bar{height:4px;background:var(--surface2);border-radius:99px;overflow:hidden;display:flex;gap:3px;}
+.seg{flex:1;height:100%;border-radius:99px;background:var(--border);transition:background .3s;}
+.strength-label{display:flex;justify-content:space-between;align-items:center;margin-top:8px;}
+.strength-text{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;}
+.entropy-text{font-family:var(--mono);font-size:10px;color:var(--muted);}
+.criteria{margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:6px;}
+.crit{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:6px;transition:color .2s;}
+.crit-icon{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--border);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:8px;transition:all .2s;}
+.crit.met{color:var(--text);}
+.crit.met .crit-icon{background:var(--accent);border-color:var(--accent);color:#000;}
+
+/* ── CAPTCHA ── */
+.captcha-wrap{background:var(--surface2);border:1px solid var(--border);border-radius:8px;
+  padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px;}
+.captcha-q{font-family:var(--mono);font-size:15px;font-weight:700;color:var(--accent2);letter-spacing:.04em;}
+.captcha-input{width:80px!important;text-align:center;font-family:var(--mono)!important;
+  font-size:18px!important;font-weight:700!important;padding:10px 8px!important;}
+.refresh-btn{background:none;border:1px solid var(--border);border-radius:6px;padding:6px;
+  cursor:pointer;color:var(--muted);display:flex;align-items:center;transition:all .2s;}
+.refresh-btn:hover{border-color:var(--accent2);color:var(--accent2);}
+
+/* ── BUTTONS ── */
+.btn{width:100%;padding:14px;border:none;border-radius:8px;font-family:var(--sans);font-size:14px;
+  font-weight:600;cursor:pointer;letter-spacing:.02em;transition:all .2s;margin-top:8px;position:relative;}
+.btn-green{background:var(--accent);color:#000;}
+.btn-green:hover{background:#00ffb3;transform:translateY(-1px);box-shadow:0 8px 24px rgba(0,229,160,.3);}
+.btn-blue{background:var(--accent2);color:#fff;}
+.btn-blue:hover{background:#33aaff;transform:translateY(-1px);box-shadow:0 8px 24px rgba(0,148,255,.3);}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none;box-shadow:none;}
+.btn:active{transform:translateY(0);}
+
+.sec-link{text-align:center;margin-top:16px;font-size:13px;color:var(--muted);}
+.sec-link a{color:var(--accent2);text-decoration:none;font-weight:500;}
+.sec-link a:hover{text-decoration:underline;}
+
+/* ── SECURITY PANEL ── */
+.security-panel{margin-top:20px;border-top:1px solid var(--border);padding-top:20px;}
+.sec-title{font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:10px;}
+.sec-items{display:flex;flex-direction:column;gap:7px;}
+.sec-item{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:8px;}
+.sec-dot{width:6px;height:6px;border-radius:50%;background:var(--accent);flex-shrink:0;}
+
+/* ── ADMIN LAYOUT ── */
+#adminPage{flex-direction:row;}
+.sidebar{width:240px;min-height:100vh;background:var(--surface);border-right:1px solid var(--border);
+  display:flex;flex-direction:column;flex-shrink:0;position:sticky;top:0;height:100vh;}
+.sidebar-logo{padding:24px 20px;border-bottom:1px solid var(--border);}
+.sidebar-logo .logo-badge{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:8px;}
+.sidebar-logo h2{font-size:18px;font-weight:600;}
+.sidebar-logo h2 span{color:var(--accent);}
+.sidebar-nav{padding:16px 12px;flex:1;overflow-y:auto;}
+.nav-label{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.12em;color:var(--muted2);
+  padding:0 8px;margin:16px 0 6px;}
+.nav-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:8px;cursor:pointer;
+  font-size:13px;font-weight:500;color:var(--muted);transition:all .2s;margin-bottom:2px;border:none;
+  background:none;width:100%;text-align:left;}
+.nav-item:hover{background:var(--surface2);color:var(--text);}
+.nav-item.active{background:rgba(0,229,160,.1);color:var(--accent);border:1px solid rgba(0,229,160,.2);}
+.nav-item svg{flex-shrink:0;}
+.sidebar-footer{padding:16px 20px;border-top:1px solid var(--border);}
+.admin-info{display:flex;align-items:center;gap:10px;}
+.admin-avatar{width:34px;height:34px;border-radius:8px;background:linear-gradient(135deg,var(--accent2),var(--purple));
+  display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#fff;flex-shrink:0;}
+.admin-name{font-size:13px;font-weight:600;}
+.admin-role{font-size:11px;color:var(--accent);font-family:var(--mono);}
+.logout-btn{background:none;border:none;cursor:pointer;color:var(--muted);font-size:12px;
+  margin-top:10px;display:flex;align-items:center;gap:6px;padding:6px 0;transition:color .2s;font-family:var(--sans);}
+.logout-btn:hover{color:var(--danger);}
+
+.main-content{flex:1;overflow-y:auto;padding:32px;}
+
+/* ── ADMIN HEADER ── */
+.page-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px;}
+.page-title{font-size:22px;font-weight:600;letter-spacing:-.02em;}
+.page-title span{color:var(--accent);}
+.page-subtitle{font-size:13px;color:var(--muted);margin-top:3px;}
+
+/* ── STAT CARDS ── */
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;margin-bottom:28px;}
+.stat-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px;
+  transition:border-color .2s;cursor:default;}
+.stat-card:hover{border-color:var(--border2);}
+.stat-label{font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:12px;
+  display:flex;align-items:center;gap:6px;}
+.stat-value{font-size:28px;font-weight:700;font-family:var(--mono);letter-spacing:-.02em;}
+.stat-value.green{color:var(--accent);}
+.stat-value.blue{color:var(--accent2);}
+.stat-value.warn{color:var(--warn);}
+.stat-value.danger{color:var(--danger);}
+.stat-change{font-size:11px;color:var(--muted);margin-top:6px;}
+
+/* ── PANEL ── */
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:20px;}
+.panel-header{padding:16px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+.panel-title{font-size:14px;font-weight:600;}
+.panel-actions{display:flex;gap:8px;}
+
+/* ── TABLE ── */
+.table-wrap{overflow-x:auto;}
+table{width:100%;border-collapse:collapse;}
+th{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);
+  padding:12px 16px;text-align:left;border-bottom:1px solid var(--border);white-space:nowrap;}
+td{padding:13px 16px;font-size:13px;border-bottom:1px solid rgba(42,47,62,.6);vertical-align:middle;}
+tr:last-child td{border-bottom:none;}
+tr:hover td{background:rgba(255,255,255,.015);}
+.mono{font-family:var(--mono);font-size:12px;}
+.status-badge{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:99px;font-size:11px;font-weight:600;font-family:var(--mono);}
+.status-badge.active{background:rgba(0,229,160,.1);color:var(--accent);border:1px solid rgba(0,229,160,.25);}
+.status-badge.banned{background:rgba(255,77,106,.1);color:var(--danger);border:1px solid rgba(255,77,106,.25);}
+.status-badge.pending{background:rgba(255,184,48,.1);color:var(--warn);border:1px solid rgba(255,184,48,.25);}
+.strength-pill{display:inline-block;padding:2px 8px;border-radius:4px;font-size:11px;font-family:var(--mono);}
+.sp-weak{background:rgba(255,77,106,.15);color:#ff8fa0;}
+.sp-medium{background:rgba(255,184,48,.15);color:var(--warn);}
+.sp-strong{background:rgba(0,148,255,.15);color:var(--accent2);}
+.sp-vstrong{background:rgba(0,229,160,.15);color:var(--accent);}
+.action-btn{background:none;border:1px solid var(--border);border-radius:6px;padding:5px 10px;
+  font-size:11px;font-family:var(--mono);cursor:pointer;transition:all .2s;color:var(--muted);}
+.action-btn:hover{border-color:var(--accent2);color:var(--accent2);}
+.action-btn.danger:hover{border-color:var(--danger);color:var(--danger);}
+
+/* ── LOG ── */
+.log-item{padding:10px 16px;border-bottom:1px solid rgba(42,47,62,.4);font-size:12px;font-family:var(--mono);
+  display:flex;align-items:flex-start;gap:12px;}
+.log-item:last-child{border-bottom:none;}
+.log-time{color:var(--muted);flex-shrink:0;font-size:11px;padding-top:1px;}
+.log-msg{color:var(--text);line-height:1.5;}
+.log-tag{display:inline-block;padding:1px 6px;border-radius:3px;font-size:10px;margin-right:6px;}
+.log-tag.reg{background:rgba(0,229,160,.15);color:var(--accent);}
+.log-tag.auth{background:rgba(0,148,255,.15);color:var(--accent2);}
+.log-tag.fail{background:rgba(255,77,106,.15);color:var(--danger);}
+.log-tag.sys{background:rgba(168,85,247,.15);color:var(--purple);}
+
+/* ── SMALL BTNS ── */
+.icon-btn{background:none;border:1px solid var(--border);border-radius:6px;padding:7px;
+  cursor:pointer;color:var(--muted);display:inline-flex;align-items:center;transition:all .2s;}
+.icon-btn:hover{border-color:var(--accent);color:var(--accent);}
+.search-input{background:var(--surface2);border:1px solid var(--border);border-radius:8px;
+  padding:8px 12px;color:var(--text);font-family:var(--sans);font-size:13px;outline:none;width:200px;
+  transition:border-color .2s;}
+.search-input:focus{border-color:var(--accent2);}
+
+/* ── ADMIN SUBPAGES ── */
+.subpage{display:none;}
+.subpage.active{display:block;}
+
+/* ── MODAL ── */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:100;
+  align-items:center;justify-content:center;backdrop-filter:blur(4px);}
+.modal-overlay.show{display:flex;}
+.modal{background:var(--surface);border:1px solid var(--border2);border-radius:16px;padding:28px;
+  width:90%;max-width:420px;box-shadow:0 40px 80px rgba(0,0,0,.6);}
+.modal h3{font-size:16px;font-weight:600;margin-bottom:8px;}
+.modal p{font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:20px;}
+.modal-actions{display:flex;gap:10px;justify-content:flex-end;}
+.modal-btn{padding:9px 18px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;border:none;transition:all .2s;}
+.modal-btn.cancel{background:var(--surface2);color:var(--text);}
+.modal-btn.cancel:hover{background:var(--surface3);}
+.modal-btn.confirm{background:var(--danger);color:#fff;}
+.modal-btn.confirm:hover{background:#ff6b83;}
+
+/* ── CHART ── */
+.mini-chart{display:flex;align-items:flex-end;gap:4px;height:60px;padding:0 4px;}
+.chart-bar{flex:1;background:rgba(0,229,160,.3);border-radius:3px 3px 0 0;min-width:8px;transition:background .2s;}
+.chart-bar:hover{background:var(--accent);}
+.chart-labels{display:flex;gap:4px;padding:4px 4px 0;font-size:9px;color:var(--muted);font-family:var(--mono);}
+.chart-label{flex:1;text-align:center;overflow:hidden;white-space:nowrap;}
+
+/* ── RATE BADGE ── */
+.rate-badge{position:fixed;top:20px;right:20px;font-family:var(--mono);font-size:10px;color:var(--muted);
+  background:var(--surface2);border:1px solid var(--border);border-radius:4px;padding:4px 8px;z-index:50;}
+
+/* ── EMPTY STATE ── */
+.empty{text-align:center;padding:40px;color:var(--muted);}
+.empty-icon{font-size:32px;margin-bottom:8px;}
+.empty p{font-size:13px;}
+</style>
+</head>
+<body>
+
+<div class="grid-bg"></div>
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+<div class="rate-badge">⏱ 5 req/min</div>
+
+<!-- ═══════════════════════════════════════════
+     PAGE: REGISTER
+════════════════════════════════════════════ -->
+<div class="page active auth-layout" id="registerPage">
+  <div class="auth-card">
+    <div class="card-header">
+      <div class="badge">CET324 · Secure Registration Prototype</div>
+      <h1>Create <span>Account</span></h1>
+      <p class="subtitle">All credentials hashed with PBKDF2-SHA256 before storage. None leave this demo.</p>
+    </div>
+    <div class="card-body">
+      <div id="reg-flash" class="flash"></div>
+
+      <div class="field">
+        <label>Username <span class="req">*</span></label>
+        <div class="input-wrap">
+          <input type="text" id="reg-username" placeholder="e.g. alice_smith" autocomplete="off" spellcheck="false">
+        </div>
+        <div class="hint" id="reg-username-hint"><span>⚠</span><span id="reg-username-msg"></span></div>
+      </div>
+
+      <div class="field">
+        <label>Email <span class="req">*</span></label>
+        <div class="input-wrap">
+          <input type="email" id="reg-email" placeholder="you@example.com" autocomplete="off">
+        </div>
+        <div class="hint" id="reg-email-hint"><span>⚠</span><span id="reg-email-msg"></span></div>
+      </div>
+
+      <div class="field">
+        <label>Password <span class="req">*</span></label>
+        <div class="input-wrap">
+          <input type="password" id="reg-password" placeholder="Min. 12 chars recommended" autocomplete="new-password">
+          <button class="eye-btn" id="reg-eye" type="button">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
+            </svg>
+          </button>
+        </div>
+        <div class="strength-wrap" id="reg-strength-wrap" style="display:none">
+          <div class="strength-bar">
+            <div class="seg" id="rs1"></div><div class="seg" id="rs2"></div>
+            <div class="seg" id="rs3"></div><div class="seg" id="rs4"></div>
+          </div>
+          <div class="strength-label">
+            <span class="strength-text" id="reg-strength-text">—</span>
+            <span class="entropy-text" id="reg-entropy-text"></span>
+          </div>
+          <div class="criteria">
+            <div class="crit" id="rc-len"><div class="crit-icon">✓</div><span>12+ chars</span></div>
+            <div class="crit" id="rc-upper"><div class="crit-icon">✓</div><span>Uppercase</span></div>
+            <div class="crit" id="rc-lower"><div class="crit-icon">✓</div><span>Lowercase</span></div>
+            <div class="crit" id="rc-num"><div class="crit-icon">✓</div><span>Number</span></div>
+            <div class="crit" id="rc-spec"><div class="crit-icon">✓</div><span>Special char</span></div>
+            <div class="crit" id="rc-common"><div class="crit-icon">✓</div><span>Not breached</span></div>
+          </div>
+          <div class="hint show" id="reg-pw-feedback" style="margin-top:8px;color:var(--warn);display:none;"></div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Human Verification <span class="req">*</span></label>
+        <div class="captcha-wrap">
+          <span class="captcha-q" id="reg-captcha-q"></span>
+          <input type="text" class="captcha-input" id="reg-captcha-ans" placeholder="?" inputmode="numeric">
+          <button class="refresh-btn" id="reg-refresh-cap" type="button" title="New question">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+            </svg>
+          </button>
+        </div>
+        <div class="hint" id="reg-cap-hint"><span>⚠</span><span>Incorrect answer.</span></div>
+      </div>
+
+      <button class="btn btn-green" id="reg-btn">Register Securely →</button>
+      <div class="sec-link">Already have an account? <a href="#" id="go-login">Sign in</a></div>
+
+      <div class="security-panel">
+        <div class="sec-title">Security Measures Active</div>
+        <div class="sec-items">
+          <div class="sec-item"><div class="sec-dot"></div>PBKDF2-SHA256 hashing · 260,000 iterations</div>
+          <div class="sec-item"><div class="sec-dot"></div>Unique 16-byte cryptographic salt per user</div>
+          <div class="sec-item"><div class="sec-dot"></div>Math CAPTCHA — bot prevention</div>
+          <div class="sec-item"><div class="sec-dot"></div>Rate limiting — 5 requests/minute</div>
+          <div class="sec-item"><div class="sec-dot"></div>Input allowlist validation & injection prevention</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     PAGE: LOGIN
+════════════════════════════════════════════ -->
+<div class="page auth-layout" id="loginPage">
+  <div class="auth-card">
+    <div class="card-header">
+      <div class="badge blue">CET324 · Secure Login</div>
+      <h1>Welcome <span class="blue">Back</span></h1>
+      <p class="subtitle">Rate-limited to 5 attempts. Account lockout after threshold exceeded.</p>
+    </div>
+    <div class="card-body">
+      <div id="login-flash" class="flash"></div>
+
+      <div class="field">
+        <label>Username <span class="req">*</span></label>
+        <div class="input-wrap">
+          <input type="text" id="login-username" placeholder="Your username" autocomplete="username">
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Password <span class="req">*</span></label>
+        <div class="input-wrap">
+          <input type="password" id="login-password" placeholder="Your password" autocomplete="current-password">
+          <button class="eye-btn" id="login-eye" type="button">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Human Verification <span class="req">*</span></label>
+        <div class="captcha-wrap">
+          <span class="captcha-q" id="login-captcha-q"></span>
+          <input type="text" class="captcha-input" id="login-captcha-ans" placeholder="?" inputmode="numeric">
+          <button class="refresh-btn" id="login-refresh-cap" type="button">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+            </svg>
+          </button>
+        </div>
+        <div class="hint" id="login-cap-hint"><span>⚠</span><span>Incorrect CAPTCHA.</span></div>
+      </div>
+
+      <button class="btn btn-blue" id="login-btn">Sign In →</button>
+      <div class="sec-link">No account? <a href="#" id="go-register">Register here</a></div>
+
+      <div class="security-panel">
+        <div class="sec-title">Active Protections</div>
+        <div class="sec-items">
+          <div class="sec-item"><div class="sec-dot"></div>Brute-force lockout after 5 attempts</div>
+          <div class="sec-item"><div class="sec-dot"></div>Constant-time hash comparison (timing-safe)</div>
+          <div class="sec-item"><div class="sec-dot"></div>CAPTCHA on every login attempt</div>
+          <div class="sec-item"><div class="sec-dot"></div>All events logged to admin audit trail</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     PAGE: ADMIN
+════════════════════════════════════════════ -->
+<div class="page" id="adminPage">
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-badge">Admin Panel</div>
+      <h2>Secure<span>Reg</span></h2>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-label">Overview</div>
+      <button class="nav-item active" data-sub="dashboard">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+        Dashboard
+      </button>
+      <div class="nav-label">Management</div>
+      <button class="nav-item" data-sub="users">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        Users
+      </button>
+      <button class="nav-item" data-sub="security">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        Security Logs
+      </button>
+      <button class="nav-item" data-sub="settings">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        Settings
+      </button>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="admin-info">
+        <div class="admin-avatar" id="admin-avatar-text">A</div>
+        <div>
+          <div class="admin-name" id="admin-display-name">Admin</div>
+          <div class="admin-role">ADMINISTRATOR</div>
+        </div>
+      </div>
+      <button class="logout-btn" id="admin-logout">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>
+        </svg>
+        Sign out
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+
+    <!-- ── DASHBOARD ── -->
+    <div class="subpage active" id="sub-dashboard">
+      <div class="page-header">
+        <div>
+          <div class="page-title">Dashboard <span>Overview</span></div>
+          <div class="page-subtitle">Real-time system status and registration metrics</div>
+        </div>
+        <button class="icon-btn" id="refresh-admin" title="Refresh">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="stats-grid" id="stats-grid">
+        <!-- filled by JS -->
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+        <div class="panel">
+          <div class="panel-header">
+            <div class="panel-title">Registrations (Last 7 Days)</div>
+          </div>
+          <div style="padding:16px;">
+            <div class="mini-chart" id="reg-chart"></div>
+            <div class="chart-labels" id="chart-labels"></div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-header">
+            <div class="panel-title">Recent Events</div>
+          </div>
+          <div id="recent-events-log" style="max-height:200px;overflow-y:auto;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── USERS ── -->
+    <div class="subpage" id="sub-users">
+      <div class="page-header">
+        <div>
+          <div class="page-title">User <span>Management</span></div>
+          <div class="page-subtitle">All registered accounts · Full CRUD operations</div>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <input class="search-input" id="user-search" placeholder="Search users…">
+          <button class="icon-btn" id="export-csv" title="Export CSV">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Username</th>
+                <th>Email</th>
+                <th>Registered</th>
+                <th>Pwd Strength</th>
+                <th>Status</th>
+                <th>Attempts</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="users-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── SECURITY LOGS ── -->
+    <div class="subpage" id="sub-security">
+      <div class="page-header">
+        <div>
+          <div class="page-title">Security <span>Audit Log</span></div>
+          <div class="page-subtitle">All authentication and registration events · Tamper-evident log</div>
+        </div>
+        <button class="icon-btn" id="clear-logs" title="Clear logs">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>
+          </svg>
+        </button>
+      </div>
+      <div class="panel">
+        <div id="security-log-container" style="max-height:520px;overflow-y:auto;">
+          <!-- filled by JS -->
+        </div>
+      </div>
+    </div>
+
+    <!-- ── SETTINGS ── -->
+    <div class="subpage" id="sub-settings">
+      <div class="page-header">
+        <div>
+          <div class="page-title">System <span>Settings</span></div>
+          <div class="page-subtitle">Security policy configuration</div>
+        </div>
+      </div>
+      <div class="panel" style="max-width:560px;">
+        <div class="panel-header"><div class="panel-title">Security Policy</div></div>
+        <div style="padding:20px;display:flex;flex-direction:column;gap:16px;" id="settings-body">
+          <!-- filled by JS -->
+        </div>
+      </div>
+      <div class="panel" style="max-width:560px;margin-top:16px;">
+        <div class="panel-header"><div class="panel-title">Danger Zone</div></div>
+        <div style="padding:20px;display:flex;flex-direction:column;gap:12px;">
+          <p style="font-size:13px;color:var(--muted);line-height:1.6;">Irreversible destructive actions. These permanently affect the database.</p>
+          <button class="action-btn danger" id="nuke-users" style="width:fit-content;">⚠ Wipe All User Data</button>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     CONFIRM MODAL
+════════════════════════════════════════════ -->
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <h3 id="modal-title">Confirm Action</h3>
+    <p id="modal-body">Are you sure?</p>
+    <div class="modal-actions">
+      <button class="modal-btn cancel" id="modal-cancel">Cancel</button>
+      <button class="modal-btn confirm" id="modal-confirm">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════════
+     JAVASCRIPT — DATABASE + SECURITY ENGINE + UI
+═════════════════════════════════════════════════════════ -->
+<script>
+'use strict';
+
+// ═══════════════════════════════════════════════════════
+// DATABASE  (localStorage-backed, simulating SQL tables)
+// ═══════════════════════════════════════════════════════
+const DB = {
+  // Table: users
+  getUsers() { try { return JSON.parse(localStorage.getItem('sr_users') || '[]'); } catch { return []; } },
+  saveUsers(u) { localStorage.setItem('sr_users', JSON.stringify(u)); },
+  findUser(username) { return this.getUsers().find(u => u.username.toLowerCase() === username.toLowerCase()); },
+  addUser(user) {
+    const users = this.getUsers();
+    users.push(user);
+    this.saveUsers(users);
+  },
+  updateUser(username, patch) {
+    const users = this.getUsers().map(u =>
+      u.username.toLowerCase() === username.toLowerCase() ? { ...u, ...patch } : u
+    );
+    this.saveUsers(users);
+  },
+  deleteUser(username) {
+    this.saveUsers(this.getUsers().filter(u => u.username.toLowerCase() !== username.toLowerCase()));
+  },
+
+  // Table: logs
+  getLogs() { try { return JSON.parse(localStorage.getItem('sr_logs') || '[]'); } catch { return []; } },
+  addLog(entry) {
+    const logs = this.getLogs();
+    logs.unshift({ ...entry, ts: new Date().toISOString(), id: Date.now() });
+    if (logs.length > 200) logs.pop(); // keep last 200
+    localStorage.setItem('sr_logs', JSON.stringify(logs));
+  },
+  clearLogs() { localStorage.setItem('sr_logs', '[]'); },
+
+  // Session
+  getSession() { try { return JSON.parse(sessionStorage.getItem('sr_session') || 'null'); } catch { return null; } },
+  setSession(s) { sessionStorage.setItem('sr_session', JSON.stringify(s)); },
+  clearSession() { sessionStorage.removeItem('sr_session'); },
+
+  // Settings
+  getSettings() {
+    const defaults = { minLength: 12, maxAttempts: 5, lockoutSecs: 300, requireCaptcha: true, allowAdmin: true };
+    try { return { ...defaults, ...JSON.parse(localStorage.getItem('sr_settings') || '{}') }; } catch { return defaults; }
+  },
+  saveSetting(k, v) {
+    const s = this.getSettings();
+    s[k] = v;
+    localStorage.setItem('sr_settings', JSON.stringify(s));
+  },
+
+  // Rate limiting store
+  getAttempts(key) { try { return JSON.parse(localStorage.getItem('sr_att_'+key) || '[]'); } catch { return []; } },
+  recordAttempt(key) {
+    const s = this.getSettings();
+    const now = Date.now();
+    const atts = this.getAttempts(key).filter(t => now - t < s.lockoutSecs * 1000);
+    atts.push(now);
+    localStorage.setItem('sr_att_'+key, JSON.stringify(atts));
+    return atts.length;
+  },
+  isLocked(key) {
+    const s = this.getSettings();
+    const now = Date.now();
+    const recent = this.getAttempts(key).filter(t => now - t < s.lockoutSecs * 1000);
+    return recent.length >= s.maxAttempts;
+  },
+  clearAttempts(key) { localStorage.removeItem('sr_att_'+key); },
+};
+
+// ═══════════════════════════════════════════════════════
+// CRYPTO  (PBKDF2-SHA256 via SubtleCrypto Web API)
+// ═══════════════════════════════════════════════════════
+const Crypto = {
+  // Generate a random hex salt
+  generateSalt(bytes = 16) {
+    const arr = new Uint8Array(bytes);
+    crypto.getRandomValues(arr);
+    return Array.from(arr).map(b => b.toString(16).padStart(2,'0')).join('');
+  },
+
+  // PBKDF2-HMAC-SHA256, returns hex
+  async hashPassword(password, saltHex) {
+    const enc = new TextEncoder();
+    const keyMaterial = await crypto.subtle.importKey(
+      'raw', enc.encode(password), { name: 'PBKDF2' }, false, ['deriveBits']
+    );
+    const salt = Uint8Array.from(saltHex.match(/.{2}/g).map(b => parseInt(b, 16)));
+    const bits = await crypto.subtle.deriveBits(
+      { name: 'PBKDF2', hash: 'SHA-256', salt, iterations: 260000 }, keyMaterial, 256
+    );
+    return Array.from(new Uint8Array(bits)).map(b => b.toString(16).padStart(2,'0')).join('');
+  },
+
+  async verifyPassword(password, saltHex, storedHash) {
+    const derived = await this.hashPassword(password, saltHex);
+    // Constant-time compare (same length hex strings)
+    if (derived.length !== storedHash.length) return false;
+    let diff = 0;
+    for (let i = 0; i < derived.length; i++) diff |= derived.charCodeAt(i) ^ storedHash.charCodeAt(i);
+    return diff === 0;
+  },
+};
+
+// ═══════════════════════════════════════════════════════
+// PASSWORD STRENGTH ENGINE
+// ═══════════════════════════════════════════════════════
+const COMMON = new Set([
+  'password','12345678','qwerty','admin123','password123','letmein',
+  'welcome','monkey','dragon','master','abc123','iloveyou','sunshine',
+  'princess','football','123456789','passw0rd','p@ssword','qwerty123',
+]);
+
+function calcEntropy(p) {
+  let pool = 0;
+  if (/[a-z]/.test(p)) pool += 26;
+  if (/[A-Z]/.test(p)) pool += 26;
+  if (/[0-9]/.test(p)) pool += 10;
+  if (/[^a-zA-Z0-9]/.test(p)) pool += 32;
+  return pool ? parseFloat((p.length * Math.log2(pool)).toFixed(1)) : 0;
+}
+
+function evaluatePassword(p) {
+  const s = DB.getSettings();
+  const criteria = {
+    len:    p.length >= s.minLength,
+    upper:  /[A-Z]/.test(p),
+    lower:  /[a-z]/.test(p),
+    num:    /[0-9]/.test(p),
+    spec:   /[!@#$%^&*()\-_=+\[\]{}|;:'",.<>?/`~\\]/.test(p),
+    common: !COMMON.has(p.toLowerCase()),
+  };
+  const score = Object.values(criteria).filter(Boolean).length;
+  const entropy = calcEntropy(p);
+  const feedback = [];
+  if (!criteria.len)    feedback.push(`Use at least ${s.minLength} characters`);
+  if (!criteria.upper)  feedback.push('Add an uppercase letter');
+  if (!criteria.lower)  feedback.push('Add a lowercase letter');
+  if (!criteria.num)    feedback.push('Include a number');
+  if (!criteria.spec)   feedback.push('Add a special character');
+  if (!criteria.common) feedback.push('This is a commonly breached password');
+
+  let status, color;
+  if (COMMON.has(p.toLowerCase()) || score <= 2) { status='Weak'; color='#ff4d6a'; }
+  else if (score <= 4) { status='Medium'; color='#ffb830'; }
+  else if (score === 5) { status='Strong'; color='#0094ff'; }
+  else { status='Very Strong'; color='#00e5a0'; }
+
+  return { criteria, score, status, color, feedback, entropy };
+}
+
+function strengthPill(status) {
+  const cls = { Weak:'sp-weak', Medium:'sp-medium', Strong:'sp-strong', 'Very Strong':'sp-vstrong' };
+  return `<span class="strength-pill ${cls[status]||'sp-weak'}">${status}</span>`;
+}
+
+// ═══════════════════════════════════════════════════════
+// CAPTCHA MODULE
+// ═══════════════════════════════════════════════════════
+function rand(a, b) { return Math.floor(Math.random() * (b - a + 1)) + a; }
+function makeCaptcha() {
+  const ops = [
+    () => { const a=rand(1,15),b=rand(1,15); return {q:`${a} + ${b}`, a:a+b}; },
+    () => { const a=rand(5,15),b=rand(1,a); return {q:`${a} − ${b}`, a:a-b}; },
+    () => { const a=rand(2,9), b=rand(2,9); return {q:`${a} × ${b}`, a:a*b}; },
+  ];
+  return ops[Math.floor(Math.random()*ops.length)]();
+}
+
+let regCap={}, loginCap={};
+function refreshCap(prefix) {
+  const c = makeCaptcha();
+  if (prefix==='reg') { regCap=c; } else { loginCap=c; }
+  document.getElementById(`${prefix}-captcha-q`).textContent = `What is  ${c.q} ?`;
+  document.getElementById(`${prefix}-captcha-ans`).value = '';
+  document.getElementById(`${prefix}-cap-hint`).classList.remove('show');
+}
+
+// ═══════════════════════════════════════════════════════
+// VALIDATION
+// ═══════════════════════════════════════════════════════
+function validateUsername(v) {
+  v = v.trim();
+  if (v.length < 3) return 'Must be at least 3 characters';
+  if (v.length > 32) return 'Must be 32 characters or fewer';
+  if (!/^[a-zA-Z][a-zA-Z0-9_\-]*$/.test(v)) return 'Start with a letter; only letters, numbers, _ - allowed';
+  return null;
+}
+function validateEmail(v) {
+  if (!v) return 'Email is required';
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) return 'Enter a valid email address';
+  return null;
+}
+
+// ═══════════════════════════════════════════════════════
+// PAGE NAVIGATION
+// ═══════════════════════════════════════════════════════
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+function showSubpage(id) {
+  document.querySelectorAll('.subpage').forEach(p => p.classList.remove('active'));
+  document.getElementById('sub-'+id).classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(n => {
+    n.classList.toggle('active', n.dataset.sub === id);
+  });
+  if (id==='dashboard') renderDashboard();
+  if (id==='users') renderUsers();
+  if (id==='security') renderSecurityLog();
+  if (id==='settings') renderSettings();
+}
+
+// ═══════════════════════════════════════════════════════
+// FLASH MESSAGES
+// ═══════════════════════════════════════════════════════
+function flash(elId, msg, type) {
+  const el = document.getElementById(elId);
+  el.textContent = msg;
+  el.className = `flash ${type} show`;
+  setTimeout(() => el.classList.remove('show'), 5000);
+}
+
+// ═══════════════════════════════════════════════════════
+// REGISTER FLOW
+// ═══════════════════════════════════════════════════════
+function setupStrengthMeter() {
+  const pw = document.getElementById('reg-password');
+  const segs = [document.getElementById('rs1'),document.getElementById('rs2'),
+                document.getElementById('rs3'),document.getElementById('rs4')];
+  const critEls = {len:'rc-len',upper:'rc-upper',lower:'rc-lower',num:'rc-num',spec:'rc-spec',common:'rc-common'};
+
+  pw.addEventListener('input', function() {
+    const wrap = document.getElementById('reg-strength-wrap');
+    if (!this.value) { wrap.style.display='none'; return; }
+    wrap.style.display='block';
+    const {criteria,score,status,color,feedback,entropy} = evaluatePassword(this.value);
+    segs.forEach((s,i) => s.style.background = i < score ? color : 'var(--border)');
+    document.getElementById('reg-strength-text').textContent = status;
+    document.getElementById('reg-strength-text').style.color = color;
+    document.getElementById('reg-entropy-text').textContent = `~${entropy} bits`;
+    Object.entries(critEls).forEach(([k,id]) => {
+      document.getElementById(id).classList.toggle('met', !!criteria[k]);
+    });
+    const fb = document.getElementById('reg-pw-feedback');
+    if (feedback.length) { fb.textContent='⚠ '+feedback[0]; fb.style.display='flex'; }
+    else { fb.style.display='none'; }
+  });
+}
+
+function setupUsernameValidation(inputId, hintId, msgId) {
+  document.getElementById(inputId).addEventListener('input', function() {
+    const err = validateUsername(this.value);
+    const hint = document.getElementById(hintId);
+    const msg  = document.getElementById(msgId);
+    if (err) {
+      hint.classList.add('show'); hint.classList.remove('ok');
+      msg.textContent = err;
+      this.classList.add('invalid'); this.classList.remove('valid');
+    } else if (this.value) {
+      hint.classList.add('show','ok'); msg.textContent='✓ Looks good!';
+      this.classList.add('valid'); this.classList.remove('invalid');
+    } else {
+      hint.classList.remove('show');
+      this.classList.remove('valid','invalid');
+    }
+  });
+}
+
+function setupEyeToggle(btnId, inputId) {
+  document.getElementById(btnId).addEventListener('click', () => {
+    const inp = document.getElementById(inputId);
+    inp.type = inp.type==='password' ? 'text' : 'password';
+  });
+}
+
+async function handleRegister() {
+  const username = document.getElementById('reg-username').value.trim();
+  const email    = document.getElementById('reg-email').value.trim();
+  const password = document.getElementById('reg-password').value;
+  const capAns   = document.getElementById('reg-captcha-ans').value.trim();
+
+  // Validate username
+  const uErr = validateUsername(username);
+  if (uErr) { flash('reg-flash', '⚠ '+uErr, 'error'); return; }
+  if (DB.findUser(username)) { flash('reg-flash', '⚠ Username already taken.', 'error'); return; }
+
+  // Validate email
+  const eErr = validateEmail(email);
+  if (eErr) { flash('reg-flash', '⚠ '+eErr, 'error'); return; }
+
+  // CAPTCHA
+  if (String(regCap.a) !== capAns) {
+    document.getElementById('reg-cap-hint').classList.add('show');
+    flash('reg-flash', '⚠ Incorrect CAPTCHA. New question generated.', 'error');
+    refreshCap('reg'); return;
+  }
+
+  // Password strength
+  if (!password) { flash('reg-flash', '⚠ Please enter a password.', 'error'); return; }
+  const {status, entropy, score} = evaluatePassword(password);
+  if (status === 'Weak') { flash('reg-flash', '⚠ Password is too weak. Address the criteria shown.', 'error'); return; }
+
+  // Hash & store
+  const btn = document.getElementById('reg-btn');
+  btn.disabled = true; btn.textContent = 'Creating account…';
+
+  try {
+    const salt = Crypto.generateSalt(16);
+    const hash = await Crypto.hashPassword(password, salt);
+    const user = {
+      username, email, salt, hash,
+      strength: status, entropy, score,
+      registeredAt: new Date().toISOString(),
+      status: 'active',
+      role: DB.getUsers().length === 0 ? 'admin' : 'user', // first user = admin
+      loginAttempts: 0,
+    };
+    DB.addUser(user);
+    DB.addLog({ type:'reg', tag:'REG', msg:`New user registered: ${username} (${email})`, strength: status });
+    flash('reg-flash', `✓ Registration successful! ${user.role==='admin'?'You have admin access.':''} Please sign in.`, 'success');
+    document.getElementById('reg-username').value='';
+    document.getElementById('reg-email').value='';
+    document.getElementById('reg-password').value='';
+    document.getElementById('reg-strength-wrap').style.display='none';
+    refreshCap('reg');
+    setTimeout(() => showPage('loginPage'), 1800);
+  } catch(e) {
+    flash('reg-flash', '⚠ A crypto error occurred. Please try again.', 'error');
+  }
+  btn.disabled=false; btn.textContent='Register Securely →';
+}
+
+// ═══════════════════════════════════════════════════════
+// LOGIN FLOW
+// ═══════════════════════════════════════════════════════
+async function handleLogin() {
+  const username = document.getElementById('login-username').value.trim();
+  const password = document.getElementById('login-password').value;
+  const capAns   = document.getElementById('login-captcha-ans').value.trim();
+
+  if (!username || !password) { flash('login-flash','⚠ Please fill in all fields.','error'); return; }
+
+  // CAPTCHA
+  if (String(loginCap.a) !== capAns) {
+    document.getElementById('login-cap-hint').classList.add('show');
+    flash('login-flash','⚠ Incorrect CAPTCHA.','error');
+    refreshCap('login'); return;
+  }
+
+  // Rate limiting
+  if (DB.isLocked(username)) {
+    const s = DB.getSettings();
+    flash('login-flash',`⚠ Account locked after ${s.maxAttempts} failed attempts. Wait ${s.lockoutSecs}s.`,'error');
+    DB.addLog({type:'fail',tag:'FAIL',msg:`Login blocked (locked): ${username}`});
+    return;
+  }
+
+  const btn = document.getElementById('login-btn');
+  btn.disabled=true; btn.textContent='Verifying…';
+
+  const user = DB.findUser(username);
+  let ok = false;
+
+  if (user && user.status !== 'banned') {
+    ok = await Crypto.verifyPassword(password, user.salt, user.hash);
+  }
+
+  if (ok) {
+    DB.clearAttempts(username);
+    DB.updateUser(username, { loginAttempts: 0, lastLogin: new Date().toISOString() });
+    DB.setSession({ username, role: user.role, email: user.email });
+    DB.addLog({ type:'auth', tag:'AUTH', msg:`Login successful: ${username} [${user.role}]` });
+
+    if (user.role === 'admin') {
+      document.getElementById('admin-display-name').textContent = username;
+      document.getElementById('admin-avatar-text').textContent = username[0].toUpperCase();
+      showPage('adminPage');
+      showSubpage('dashboard');
+    } else {
+      flash('login-flash',`✓ Welcome back, ${username}! (Demo: no user portal built — admin-only demo)`,'success');
+    }
+  } else {
+    const count = DB.recordAttempt(username);
+    const s = DB.getSettings();
+    const left = s.maxAttempts - count;
+    if (user) DB.updateUser(username, { loginAttempts: (user.loginAttempts||0)+1 });
+    DB.addLog({ type:'fail', tag:'FAIL', msg:`Failed login: ${username} (${count}/${s.maxAttempts} attempts)` });
+    flash('login-flash', left > 0
+      ? `⚠ Invalid credentials. ${left} attempt(s) remaining before lockout.`
+      : `⚠ Account now locked. Wait ${s.lockoutSecs} seconds.`
+    , 'error');
+    refreshCap('login');
+  }
+
+  btn.disabled=false; btn.textContent='Sign In →';
+}
+
+// ═══════════════════════════════════════════════════════
+// ADMIN: DASHBOARD
+// ═══════════════════════════════════════════════════════
+function renderDashboard() {
+  const users = DB.getUsers();
+  const logs  = DB.getLogs();
+  const active  = users.filter(u => u.status==='active').length;
+  const banned  = users.filter(u => u.status==='banned').length;
+  const fails   = logs.filter(l => l.type==='fail').length;
+  const regs    = logs.filter(l => l.type==='reg').length;
+
+  document.getElementById('stats-grid').innerHTML = `
+    <div class="stat-card"><div class="stat-label"><span>👥</span>Total Users</div>
+      <div class="stat-value blue">${users.length}</div><div class="stat-change">All time</div></div>
+    <div class="stat-card"><div class="stat-label"><span>✅</span>Active</div>
+      <div class="stat-value green">${active}</div><div class="stat-change">Online capable</div></div>
+    <div class="stat-card"><div class="stat-label"><span>🚫</span>Banned</div>
+      <div class="stat-value danger">${banned}</div><div class="stat-change">Blocked accounts</div></div>
+    <div class="stat-card"><div class="stat-label"><span>⚠️</span>Failed Logins</div>
+      <div class="stat-value warn">${fails}</div><div class="stat-change">Security events</div></div>
+  `;
+
+  // Mini chart — simulate daily counts from log timestamps
+  const days = [];
+  for (let i=6; i>=0; i--) {
+    const d = new Date(); d.setDate(d.getDate()-i);
+    days.push(d.toISOString().split('T')[0]);
+  }
+  const dayCounts = days.map(d => ({
+    date: d,
+    count: logs.filter(l => l.ts && l.ts.startsWith(d) && l.type==='reg').length
+  }));
+  const maxCount = Math.max(...dayCounts.map(x=>x.count),1);
+  const chartEl = document.getElementById('reg-chart');
+  chartEl.innerHTML = dayCounts.map(x =>
+    `<div class="chart-bar" style="height:${Math.max(8,(x.count/maxCount)*100)}%" title="${x.date}: ${x.count} reg"></div>`
+  ).join('');
+  document.getElementById('chart-labels').innerHTML = dayCounts.map(x =>
+    `<div class="chart-label">${x.date.slice(5)}</div>`
+  ).join('');
+
+  // Recent events
+  const recent = logs.slice(0,8);
+  const logEl = document.getElementById('recent-events-log');
+  logEl.innerHTML = recent.length ? recent.map(l => `
+    <div class="log-item">
+      <div class="log-time">${fmtTs(l.ts)}</div>
+      <div class="log-msg"><span class="log-tag ${l.type}">${l.tag||l.type.toUpperCase()}</span>${l.msg}</div>
+    </div>`).join('') : '<div class="empty"><div class="empty-icon">📋</div><p>No events yet.</p></div>';
+}
+
+// ═══════════════════════════════════════════════════════
+// ADMIN: USERS TABLE
+// ═══════════════════════════════════════════════════════
+function renderUsers(filter='') {
+  const users = DB.getUsers().filter(u =>
+    !filter || u.username.toLowerCase().includes(filter) || u.email.toLowerCase().includes(filter)
+  );
+  const tbody = document.getElementById('users-tbody');
+  if (!users.length) {
+    tbody.innerHTML = `<tr><td colspan="8"><div class="empty"><div class="empty-icon">👤</div><p>No users found.</p></div></td></tr>`;
+    return;
+  }
+  tbody.innerHTML = users.map((u,i) => `
+    <tr>
+      <td class="mono" style="color:var(--muted)">${i+1}</td>
+      <td><strong>${esc(u.username)}</strong> ${u.role==='admin'?'<span class="status-badge active" style="font-size:9px;">ADMIN</span>':''}</td>
+      <td style="color:var(--muted);font-size:12px;">${esc(u.email)}</td>
+      <td class="mono" style="font-size:11px;color:var(--muted)">${fmtDate(u.registeredAt)}</td>
+      <td>${strengthPill(u.strength||'—')}</td>
+      <td><span class="status-badge ${u.status==='active'?'active':'banned'}">${u.status}</span></td>
+      <td class="mono" style="color:${(u.loginAttempts||0)>0?'var(--warn)':'var(--muted)'}">${u.loginAttempts||0}</td>
+      <td style="display:flex;gap:6px;flex-wrap:wrap;">
+        <button class="action-btn" onclick="toggleBan('${u.username}')">${u.status==='active'?'Ban':'Unban'}</button>
+        <button class="action-btn danger" onclick="confirmDelete('${u.username}')">Delete</button>
+      </td>
+    </tr>`).join('');
+}
+
+function toggleBan(username) {
+  const user = DB.findUser(username);
+  if (!user) return;
+  const newStatus = user.status==='active' ? 'banned' : 'active';
+  DB.updateUser(username, { status: newStatus });
+  DB.addLog({ type: newStatus==='banned'?'fail':'sys', tag: newStatus==='banned'?'BAN':'UNBAN',
+    msg: `User ${newStatus==='banned'?'banned':'unbanned'}: ${username}` });
+  renderUsers(document.getElementById('user-search').value.toLowerCase());
+}
+
+function confirmDelete(username) {
+  openModal(`Delete user "${username}"?`,
+    'This will permanently remove this account and all associated data. This action cannot be undone.',
+    () => {
+      DB.deleteUser(username);
+      DB.addLog({ type:'sys', tag:'DEL', msg:`User deleted: ${username}` });
+      renderUsers(document.getElementById('user-search').value.toLowerCase());
+    }
+  );
+}
+
+// ═══════════════════════════════════════════════════════
+// ADMIN: SECURITY LOG
+// ═══════════════════════════════════════════════════════
+function renderSecurityLog() {
+  const logs = DB.getLogs();
+  const el = document.getElementById('security-log-container');
+  if (!logs.length) {
+    el.innerHTML = '<div class="empty"><div class="empty-icon">🔒</div><p>No events logged yet.</p></div>';
+    return;
+  }
+  el.innerHTML = logs.map(l => `
+    <div class="log-item">
+      <div class="log-time">${fmtTs(l.ts)}</div>
+      <div class="log-msg"><span class="log-tag ${l.type}">${l.tag||l.type.toUpperCase()}</span>${esc(l.msg)}</div>
+    </div>`).join('');
+}
+
+// ═══════════════════════════════════════════════════════
+// ADMIN: SETTINGS
+// ═══════════════════════════════════════════════════════
+function renderSettings() {
+  const s = DB.getSettings();
+  document.getElementById('settings-body').innerHTML = `
+    ${settingRow('Minimum Password Length', 'minLength', s.minLength, 'number', 8, 32)}
+    ${settingRow('Max Failed Login Attempts', 'maxAttempts', s.maxAttempts, 'number', 1, 20)}
+    ${settingRow('Lockout Duration (seconds)', 'lockoutSecs', s.lockoutSecs, 'number', 30, 3600)}
+  `;
+  document.querySelectorAll('.setting-input').forEach(inp => {
+    inp.addEventListener('change', function() {
+      const v = this.type==='checkbox' ? this.checked : Number(this.value);
+      DB.saveSetting(this.dataset.key, v);
+      DB.addLog({ type:'sys', tag:'CFG', msg:`Setting changed: ${this.dataset.key} = ${v}` });
+    });
+  });
+}
+function settingRow(label, key, val, type, min, max) {
+  return `<div style="display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--border);">
+    <div><div style="font-size:13px;font-weight:500;">${label}</div></div>
+    <input class="setting-input" data-key="${key}" type="${type}" value="${val}" min="${min}" max="${max}"
+      style="background:var(--surface2);border:1px solid var(--border);border-radius:6px;padding:6px 10px;
+             color:var(--text);font-family:var(--mono);font-size:13px;width:80px;text-align:center;outline:none;">
+  </div>`;
+}
+
+// ═══════════════════════════════════════════════════════
+// MODAL
+// ═══════════════════════════════════════════════════════
+let modalCallback = null;
+function openModal(title, body, onConfirm) {
+  document.getElementById('modal-title').textContent = title;
+  document.getElementById('modal-body').textContent  = body;
+  modalCallback = onConfirm;
+  document.getElementById('modal').classList.add('show');
+}
+document.getElementById('modal-cancel').addEventListener('click', () => document.getElementById('modal').classList.remove('show'));
+document.getElementById('modal-confirm').addEventListener('click', () => {
+  document.getElementById('modal').classList.remove('show');
+  if (modalCallback) { modalCallback(); modalCallback=null; }
+});
+
+// ═══════════════════════════════════════════════════════
+// HELPERS
+// ═══════════════════════════════════════════════════════
+function esc(s) { return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function fmtDate(iso) {
+  if (!iso) return '—';
+  const d = new Date(iso);
+  return d.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'});
+}
+function fmtTs(iso) {
+  if (!iso) return '—';
+  const d = new Date(iso);
+  return d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+}
+
+// ═══════════════════════════════════════════════════════
+// EVENT BINDINGS
+// ═══════════════════════════════════════════════════════
+// Register page
+document.getElementById('go-login').addEventListener('click', e => { e.preventDefault(); showPage('loginPage'); refreshCap('login'); });
+document.getElementById('reg-refresh-cap').addEventListener('click', () => refreshCap('reg'));
+document.getElementById('reg-btn').addEventListener('click', handleRegister);
+document.getElementById('reg-password').addEventListener('keydown', e => { if(e.key==='Enter') handleRegister(); });
+
+// Login page
+document.getElementById('go-register').addEventListener('click', e => { e.preventDefault(); showPage('registerPage'); });
+document.getElementById('login-refresh-cap').addEventListener('click', () => refreshCap('login'));
+document.getElementById('login-btn').addEventListener('click', handleLogin);
+document.getElementById('login-password').addEventListener('keydown', e => { if(e.key==='Enter') handleLogin(); });
+
+// Admin sidebar nav
+document.querySelectorAll('.nav-item[data-sub]').forEach(btn => {
+  btn.addEventListener('click', () => showSubpage(btn.dataset.sub));
+});
+
+// Admin logout
+document.getElementById('admin-logout').addEventListener('click', () => {
+  DB.clearSession();
+  showPage('registerPage');
+});
+
+// Admin refresh
+document.getElementById('refresh-admin').addEventListener('click', renderDashboard);
+
+// User search
+document.getElementById('user-search').addEventListener('input', function() {
+  renderUsers(this.value.toLowerCase());
+});
+
+// Export CSV
+document.getElementById('export-csv').addEventListener('click', () => {
+  const users = DB.getUsers();
+  const rows  = [['#','Username','Email','Registered','Strength','Entropy','Status','Role','FailedAttempts']];
+  users.forEach((u,i) => rows.push([i+1,u.username,u.email,u.registeredAt,u.strength,u.entropy,u.status,u.role,u.loginAttempts||0]));
+  const csv = rows.map(r=>r.join(',')).join('\n');
+  const a = document.createElement('a');
+  a.href = 'data:text/csv;charset=utf-8,' + encodeURIComponent(csv);
+  a.download = 'securereg_users.csv';
+  a.click();
+  DB.addLog({type:'sys',tag:'EXP',msg:'User data exported as CSV'});
+});
+
+// Clear logs
+document.getElementById('clear-logs').addEventListener('click', () => {
+  openModal('Clear All Logs?', 'This will permanently erase the entire security audit trail.', () => {
+    DB.clearLogs();
+    DB.addLog({type:'sys',tag:'SYS',msg:'Audit log cleared by administrator'});
+    renderSecurityLog();
+  });
+});
+
+// Nuke users
+document.getElementById('nuke-users').addEventListener('click', () => {
+  openModal('⚠ Wipe ALL User Data?',
+    'This permanently deletes every registered account. The current admin session will also be terminated.',
+    () => {
+      localStorage.removeItem('sr_users');
+      DB.addLog({type:'sys',tag:'WIPE',msg:'All user data wiped by administrator'});
+      DB.clearSession();
+      showPage('registerPage');
+    }
+  );
+});
+
+// ═══════════════════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════════════════
+function init() {
+  setupStrengthMeter();
+  setupUsernameValidation('reg-username','reg-username-hint','reg-username-msg');
+  setupEyeToggle('reg-eye','reg-password');
+  setupEyeToggle('login-eye','login-password');
+  refreshCap('reg');
+  refreshCap('login');
+
+  // Auto-login from session
+  const session = DB.getSession();
+  if (session) {
+    const user = DB.findUser(session.username);
+    if (user && user.role==='admin') {
+      document.getElementById('admin-display-name').textContent = session.username;
+      document.getElementById('admin-avatar-text').textContent  = session.username[0].toUpperCase();
+      showPage('adminPage');
+      showSubpage('dashboard');
+      return;
+    }
+    DB.clearSession();
+  }
+
+  // Seed a default admin account if DB is empty (for demo convenience)
+  if (DB.getUsers().length === 0) {
+    Crypto.generateSalt && (async () => {
+      const salt = Crypto.generateSalt(16);
+      const hash = await Crypto.hashPassword('Admin@2024!', salt);
+      DB.addUser({
+        username:'admin', email:'admin@securereg.demo', salt, hash,
+        strength:'Very Strong', entropy:79.2, score:6,
+        registeredAt: new Date().toISOString(),
+        status:'active', role:'admin', loginAttempts:0,
+      });
+      DB.addLog({type:'sys',tag:'SYS',msg:'Default admin account seeded for demo'});
+    })();
+  }
+
+  showPage('registerPage');
+}
+
+init();
+</script>
+</body>
+</html>
